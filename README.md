@@ -20,6 +20,7 @@
 
 - `git`，可访问 `github.com`（拉取外部资料）
 - Python 3（实验与检查只用标准库；已在 Python 3 + macOS 上运行）
+- 可选的编辑器类型检查环境：`uv venv --python 3.12 .venv` 后 `uv pip install --python .venv/bin/python torch numpy`。它只用于 IDE 静态分析与第三方源码跳转；`third_party/` 的诊断噪音由 `pyrightconfig.json` 关闭，仓库脚本本身不依赖它。
 
 ### 安装与初始化
 

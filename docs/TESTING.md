@@ -10,6 +10,7 @@
 | unit | 算法模拟器结果错误、步数/通信量不符合理论 | `labs/ccl_sim/tests/` | `python3 scripts/check_repo.py labs` | Python 3 | 模拟的 AllReduce/All2All 与朴素实现一致；步数与通信量符合推导；非法输入报错 | 真实 GPU/网络上的性能；NCCL 的真实行为 |
 | third-party 核对 | 外部资料缺失或版本漂移，导致笔记引用失效 | `scripts/fetch_third_party.sh` | `python3 scripts/check_repo.py third-party` | setup 已完成 | 每个外部仓库 HEAD 等于 `repos.lock` | 上游是否有新版本 |
 | manual：源码对照 | 笔记把函数、路径、环境变量写错 | `notes/` | 在 `third_party/` 中 `grep -rn <符号>` | setup 已完成 | 被抽查的引用真实存在 | 未抽查部分 |
+| typecheck（IDE 辅助） | 编辑器里出现无法解析的导入与类型噪音，干扰阅读外部源码 | `pyrightconfig.json`、`.vscode/settings.json` | `npx --yes basedpyright@latest` | Node；`.venv` 已创建（含 `torch`、`numpy`） | 外部源码目录不产生诊断噪音；本仓库代码的类型提示可用 | 第三方源码能否编译运行；第三方代码本身的质量（不归本仓库负责） |
 | 站点构建 | 站内死链、笔记页面缺失、公式未渲染、未渲染文件的链接未改写、中文分词失效 | `site/scripts/verify.mjs`（由 `npm run build` 调用） | `cd site && npm run build` | Node；已 `npm install` | VitePress 构建成功、无站内死链；每篇笔记都有对应页面；`00-start-here` 公式渲染；`labs/README.md` 链接被改写为 GitHub；tokenizer 产出中文双字词 | 视觉效果（需截图人工检查）；浏览器中的交互 |
 | GPU/RDMA 实验 | 对性能结论只停留在纸面 | nccl-tests、perftest | 见 `notes/07-perf-troubleshooting/README.md` | GPU、RDMA 网卡 | 真实带宽/延迟 | — 本机默认 `not-run` |
 

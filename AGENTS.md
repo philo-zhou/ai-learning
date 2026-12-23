@@ -16,6 +16,7 @@
 3. 运行 `git status --short` 与 `git log --oneline -5`，区分已有改动和本轮改动。
 4. 写笔记前读 `notes/AGENTS.md`；改实验代码前读 `labs/AGENTS.md`；读外部源码前读 `third_party/AGENTS.md`。
 5. 运行 `python3 scripts/check_repo.py` 建立基线。
+6. 需要 IDE 类型检查时准备本地环境（可选）：`uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python torch numpy`。`.venv` 仅供编辑器静态分析与第三方源码跳转，仓库脚本与 `labs/` 仍只用标准库。
 
 ## 知识路由
 
@@ -43,6 +44,7 @@
 | site | `cd site && npm install`（首次）→ `npm run dev`（阅读）/ `npm run build`（构建并检查） | Node（已在 v24 上验证）；`npm install` 需联网 | 写 `site/node_modules/`、`site/.vitepress/cache|dist/`（均已 gitignore） | dev 打印本地地址；build 末尾打印 `site verify: passed` | 构建失败或站内死链时非零退出；`verify.mjs` 失败退出 1 |
 | site deploy | push 到 `main`（改动 `notes/`、`docs/references/`、`docs/CONTEXT.md`、`site/`）触发 `.github/workflows/deploy-site.yml` | 仓库 Settings → Pages 的 Source 为 GitHub Actions；push 需用户授权 | 对外发布到 https://philo-zhou.github.io/ai-learning/ | Actions 中 build 与 deploy 两个 job 成功 | 任一 job 失败则站点保持上一版本 |
 | verify | 最小：`python3 scripts/check_repo.py docs`；完整：`python3 scripts/check_repo.py` | Python 3；完整模式需 setup 完成 | 只读（运行 unittest 会生成 `__pycache__`，已 gitignore） | 每步打印 `passed`，退出码 0 | 任一步失败退出 1；参数错误退出 2 |
+| lint | `npx --yes basedpyright@latest` | Node；`.venv` 已创建 | 只读；`npx` 首次会联网下载检查器 | 输出诊断列表；`third_party/` 不产生噪音诊断 | 不能证明第三方源码可编译运行，也不替代 `verify` |
 
 GPU/RDMA 实验（nccl-tests、perftest、vLLM/SGLang/DeepEP/Triton-distributed 示例）本机不可运行：默认 `not-run`，在笔记中写明所需硬件，不得声称跑过。
 

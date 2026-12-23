@@ -2,6 +2,7 @@ third_party/*/
 .DS_Store
 __pycache__/
 *.pyc
+.venv/
 site/node_modules/
 site/.vitepress/cache/
 site/.vitepress/dist/
